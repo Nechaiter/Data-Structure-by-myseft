@@ -6,6 +6,7 @@
 
 #include <stdexcept>
 #include <iostream>
+#include <list>
 
 using namespace std;
 
@@ -20,15 +21,43 @@ class Stack{
             push(firstElement);
         }
 
+        // Si se usa una lista enlazada simple, agregar el valor al principio, o donde se haga en O(1) 
+        void push(T element){
+            return list.push_back(element);
+        };
 
+        int size(){
+            return list.size();
+        }
 
+        bool isEmpty(){
+            return list.empty();
+        };
+        T pop(){
+            if(list.empty()){
+                throw logic_error("Empty Stack");
+            }
+            T element = list.back();
+            list.pop_back();
+            return element;
+        };
 
+        int search(T element){
+            
+            if(list.empty()){
+                return -1;
+            }
+            int i=0;
+            for (auto reverse_iterator = list.rbegin(); reverse_iterator != list.rend(); ++reverse_iterator, i++){
+                if (*reverse_iterator == element){
+                    return i;;
+                };
+            }
+            return -1;
+        };
+        
     private:
-  
-
-        T list = {};
-
-    
+        list<T> list;    
 };
 
 #endif
